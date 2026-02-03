@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบเลือกอาหาร - เขต A</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-4">
+
+    <div class="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden md:max-w-2xl p-6">
+        <h1 class="text-2xl font-bold text-center text-orange-600 mb-6">🍽️ เลือกอะไรดีวันนี้?</h1>
+        
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <button onclick="showSection('restaurants')" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-4 px-2 rounded-lg transition shadow">
+                1. เลือกร้านอาหาร
+            </button>
+            <button onclick="showSection('randomizer')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 px-2 rounded-lg transition shadow">
+                2. ระบบช่วยเลือกเมนู
+            </button>
+        </div>
+
+        <hr class="mb-8">
+
+        <div id="restaurants" class="hidden animate-fade-in">
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-orange-500 pl-2">รายชื่อร้านอาหาร (เขต A)</h2>
+            <ul class="space-y-3">
+                <li class="p-3 bg-gray-50 rounded-lg border">
+                    <span class="font-bold">1. ร้านเฮียปิง ข้าวราดแกง</span><br>
+                    <a href="tel:0981912199" class="text-blue-600">📞 098-191-2199</a>
+                </li>
+                <li class="p-3 bg-gray-50 rounded-lg border">
+                    <span class="font-bold">2. ครัวไชโย</span><br>
+                    <a href="tel:0842045865" class="text-blue-600">📞 084-204-5865</a>, <a href="tel:0898434470" class="text-blue-600">089-843-4470</a>
+                </li>
+                <li class="p-3 bg-gray-50 rounded-lg border">
+                    <span class="font-bold">3. ครัวคุณอ้อ ก๋วยเตี๋ยว</span><br>
+                    <span class="text-gray-500">ไม่มีข้อมูลเบอร์โทร</span>
+                </li>
+                <li class="p-3 bg-gray-50 rounded-lg border">
+                    <span class="font-bold">4. ครัวพอใจ แกงปักษ์ใต้</span><br>
+                    <a href="tel:0848508152" class="text-blue-600">📞 084-850-8152</a>, <a href="tel:0896008350" class="text-blue-600">089-600-8350</a>
+                </li>
+            </ul>
+        </div>
+
+        <div id="randomizer" class="hidden">
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-blue-500 pl-2">ระบบสุ่มเมนูอาหาร</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block font-medium mb-1 text-gray-700">เลือกประเภท:</label>
+                    <select id="mainType" onchange="toggleSubMenu()" class="w-full p-2 border rounded-md">
+                        <option value="rice">หมวดเมนูข้าว</option>
+                        <option value="noodle">หมวดเมนูเส้น</option>
+                    </select>
+                </div>
+
+                <div id="riceOptions" class="space-y-4">
+                    <div>
+                        <label class="block font-medium mb-1 text-gray-700">เลือกเนื้อสัตว์ / ไข่:</label>
+                        <select id="meatType" class="w-full p-2 border rounded-md">
+                            <option value="pork_crispy">หมูกรอบ</option>
+                            <option value="pork_fresh">หมู (สด/สับ)</option>
+                            <option value="chicken">ไก่</option>
+                            <option value="seafood">ทะเล</option>
+                            <option value="egg">เมนูไข่ราดข้าว</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="noodleOptions" class="hidden space-y-4">
+                    <div>
+                        <label class="block font-medium mb-1 text-gray-700">เลือกเส้น:</label>
+                        <select id="noodleType" class="w-full p-2 border rounded-md">
+                            <option>มาม่า</option><option>วุ้นเส้น</option><option>เส้นหมี่ขาว</option>
+                            <option>บะหมี่</option><option>เส้นเล็ก</option><option>เส้นใหญ่</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-medium mb-1 text-gray-700">เลือกรูปแบบ:</label>
+                        <select id="noodleStyle" class="w-full p-2 border rounded-md">
+                            <option value="dry">แห้ง</option>
+                            <option value="soup_clear">น้ำใส</option>
+                            <option value="soup_tomyum">ต้มยำ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="randomizeFood()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg mt-4 shadow-lg active:scale-95 transition">
+                    🎲 สุ่มเมนูเลย!
+                </button>
+
+                <div id="result" class="mt-6 p-4 bg-yellow-50 border-2 border-dashed border-yellow-400 rounded-lg text-center hidden">
+                    <p class="text-gray-600 text-sm">เมนูที่คุณได้คือ...</p>
+                    <p id="foodResult" class="text-2xl font-bold text-orange-700"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลเมนูข้าว
+        const foodDatabase = {
+            pork_crispy: ["คะน้าหมูกรอบ", "กะเพราหมูกรอบ", "พริกแกงหมูกรอบ"],
+            pork_fresh: ["กะเพราหมู", "ผัดพริกแกงหมู", "ผัดน้ำมันหอยหมู", "แกงจืดเต้าหู้หมูสับ", "ต้มจืดหมูสับ", "หมูทอดกระเทียม"],
+            chicken: ["กะเพราไก่", "ผัดพริกแกงไก่", "ผัดน้ำมันหอยไก่", "ต้มยำไก่", "ไก่ทอดกระเทียม"],
+            seafood: ["ทะเลทอดกระเทียม", "กะเพราทะเล", "พริกแกงทะเล"],
+            egg: ["ไข่เจียวหมูสับ", "ไข่ขยี้กุ้ง", "ไข่เจียวกุ้ง", "ไข่ขยี้ปลาหมึก", "ไข่เจียวปลาหมึก"]
+        };
+
+        function showSection(id) {
+            document.getElementById('restaurants').classList.add('hidden');
+            document.getElementById('randomizer').classList.add('hidden');
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function toggleSubMenu() {
+            const mainType = document.getElementById('mainType').value;
+            document.getElementById('riceOptions').classList.toggle('hidden', mainType !== 'rice');
+            document.getElementById('noodleOptions').classList.toggle('hidden', mainType !== 'noodle');
+            document.getElementById('result').classList.add('hidden');
+        }
+
+        function randomizeFood() {
+            const mainType = document.getElementById('mainType').value;
+            let finalMenu = "";
+
+            if (mainType === 'rice') {
+                const meat = document.getElementById('meatType').value;
+                const menus = foodDatabase[meat];
+                finalMenu = menus[Math.floor(Math.random() * menus.length)];
+            } else {
+                const noodle = document.getElementById('noodleType').value;
+                const style = document.getElementById('noodleStyle').options[document.getElementById('noodleStyle').selectedIndex].text;
+                finalMenu = `${noodle} ${style}`;
+            }
+
+            document.getElementById('foodResult').innerText = finalMenu;
+            document.getElementById('result').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
